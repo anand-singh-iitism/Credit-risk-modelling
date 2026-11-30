@@ -1,0 +1,7 @@
+{
+  "AUROC": 0.6988,
+  "Gini": 0.3976,
+  "KS": 0.2911,
+  "test_loans": 93257,
+  "test_default_rate": 0.1093
+}

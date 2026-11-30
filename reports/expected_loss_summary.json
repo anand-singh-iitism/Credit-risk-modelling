@@ -1,0 +1,8 @@
+{
+  "loans": 466285,
+  "total_funded_usd": 6664052450,
+  "expected_loss_usd": 518227916,
+  "EL_as_pct_of_funded": 0.0778,
+  "average_PD": 0.1092,
+  "average_LGD": 0.9445
+}

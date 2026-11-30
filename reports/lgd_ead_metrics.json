@@ -1,0 +1,8 @@
+{
+  "LGD_stage1_AUROC": 0.6943,
+  "LGD_stage2_corr": 0.2813,
+  "recovery_rate_MAE": 0.0607,
+  "EAD_CCF_corr": 0.5315,
+  "EAD_CCF_MAE": 0.1287,
+  "defaulted_loans": 43236
+}
