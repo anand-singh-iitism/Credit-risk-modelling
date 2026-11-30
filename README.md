@@ -1,6 +1,6 @@
 # Credit Risk Modelling: PD, LGD, EAD and Expected Loss
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/YOUR-GITHUB-USERNAME/credit-risk-modelling/blob/main/notebooks/01_data_preparation.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/dastaan9312/Credit-risk-modelling/blob/main/notebooks/01_data_preparation.ipynb)
 
 An end-to-end credit risk model built on **466,000 LendingClub consumer loans (2007–2014)**, following the Basel framework a bank uses to estimate expected credit loss:
 
@@ -12,21 +12,26 @@ A lender needs to know, before approving a loan, how likely the borrower is to d
 
 ## Results
 
+All models were evaluated on held-out test data (20% of loans).
+
 | Model | Metric | Result |
 |---|---|---|
-| PD (logistic regression) | AUROC | TBD |
-| PD | Gini | TBD |
-| PD | Kolmogorov–Smirnov | TBD |
-| LGD stage 1 (any recovery?) | AUROC | TBD |
-| EAD (credit conversion factor) | Correlation, actual vs predicted | TBD |
-| Portfolio | Expected loss as % of funded amount | TBD |
+| PD (logistic regression) | AUROC | **0.699** |
+| PD | Gini coefficient | **0.398** |
+| PD | Kolmogorov–Smirnov | **0.291** |
+| LGD stage 1 (any recovery?) | AUROC | 0.694 |
+| LGD stage 2 (how much recovered?) | Correlation, actual vs predicted | 0.281 |
+| EAD (credit conversion factor) | Correlation, actual vs predicted | 0.532 |
+
+**Portfolio expected loss:** $518 million on $6.66 billion funded across 466,285 loans, or **7.78% of the funded amount** (average PD 10.9%, average LGD 94.5%).
 
 <p align="center">
   <img src="reports/figures/roc_curve.png" width="45%">
-  <img src="reports/figures/score_distribution.png" width="50%">
+  <img src="reports/figures/ks_chart.png" width="50%">
 </p>
 <p align="center">
-  <img src="reports/figures/expected_loss_by_grade.png" width="60%">
+  <img src="reports/figures/score_distribution.png" width="55%">
+  <img src="reports/figures/expected_loss_by_grade.png" width="42%">
 </p>
 
 ## Approach
@@ -52,9 +57,10 @@ A lender needs to know, before approving a loan, how likely the borrower is to d
 
 ## Key insights
 
-- Default risk rises sharply from grade A to grade G; interest rate, grade, loan term and recent credit inquiries are among the strongest predictors.
-- Most defaulted unsecured loans recover very little, so LGD is high across all grades and PD drives most of the difference in expected loss.
-- The cut-off table shows the lender's core trade-off: a higher minimum score lowers the default rate but approves fewer applicants.
+- The PD model separates good and bad borrowers well for application-stage data (Gini 0.40), and the 300–850 scorecard turns it into a simple approval rule.
+- Recoveries on defaulted unsecured loans are very low, so the average LGD is about 94%: once a loan defaults, almost all of the outstanding amount is lost.
+- With LGD this high, differences in expected loss across the portfolio are driven mainly by PD, which is why accurate default prediction and the choice of score cut-off matter most to the lender.
+- At 7.8% of funded amount, expected loss is the provision the lender needs to hold and the minimum credit spread its interest rates must cover.
 
 ## Project structure
 
